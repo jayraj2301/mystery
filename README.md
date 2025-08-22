@@ -1,36 +1,202 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔮 Mystery - Anonymous Social Messaging Platform
 
-## Getting Started
+> **Send anonymous messages, share secrets, and connect without revealing your identity**
 
-First, run the development server:
+[![Next.js](https://img.shields.io/badge/Next.js-15.1.7-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![AI Powered](https://img.shields.io/badge/AI_Powered-OpenRouter-10B981?style=for-the-badge&logo=openai)](https://openrouter.ai/)
 
+## ✨ Features
+
+### 🌟 Core Functionality
+- **Anonymous Messaging**: Send messages without revealing your identity
+- **Public Profile Links**: Share your unique profile URL with friends
+- **Message Management**: Accept, reject, and organize incoming messages
+- **Real-time Updates**: Instant message delivery and status updates
+
+### 🤖 AI-Powered Features
+- **Smart Message Suggestions**: AI-generated conversation starters using OpenRouter
+- **Contextual Prompts**: Engaging questions tailored for social interaction
+- **Multiple AI Models**: Support for Mistral, Llama, and other open-source models
+- **Fallback System**: Graceful degradation when AI services are unavailable
+
+### 🔐 Security & Authentication
+- **NextAuth.js Integration**: Secure authentication with multiple providers
+- **Email Verification**: Two-factor verification for account security
+- **Username Uniqueness**: Ensured unique usernames across the platform
+- **Message Privacy**: Anonymous message delivery system
+
+### 🎨 Modern UI/UX
+- **Responsive Design**: Works perfectly on all devices
+- **Smooth Animations**: Beautiful transitions and micro-interactions
+- **Accessibility**: WCAG compliant design patterns
+
+## 🚀 Tech Stack
+
+### Frontend
+- **Next.js 15** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **Radix UI** - Accessible component primitives
+- **React Hook Form** - Form handling with validation
+- **Zod** - Schema validation
+
+### Backend
+- **Next.js API Routes** - Serverless API endpoints
+- **Prisma** - Database ORM
+- **PostgreSQL** - Primary database
+- **NextAuth.js** - Authentication framework
+- **Nodemailer** - Email services
+
+### AI & External Services
+- **OpenRouter** - AI model aggregation (100 free requests/day)
+- **Mistral AI** - Primary AI model for message suggestions
+- **Multiple AI Models** - Llama, Phi-2, and more available
+
+### Development Tools
+- **ESLint** - Code linting
+- **Prettier** - Code formatting
+- **Turbopack** - Fast development builds
+
+## 📱 Screenshots
+
+> *Beautiful, modern interface designed for the best user experience*
+
+## 🛠️ Installation
+
+### Prerequisites
+- Node.js 18+ 
+- PostgreSQL database
+- OpenRouter API key
+
+### 1. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/jayraj2301/mystery.git
+cd mystery
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Setup
+Create a `.env.local` file in the root directory:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/mystery"
 
-## Learn More
+# Authentication
+NEXTAUTH_SECRET="your-secret-key"
+NEXTAUTH_URL="http://localhost:3000"
 
-To learn more about Next.js, take a look at the following resources:
+# Email (for verification)
+EMAIL_SERVER_HOST="smtp.gmail.com"
+EMAIL_SERVER_PORT=587
+EMAIL="your-email@gmail.com"
+NODEMAILER_PASSWORD="your-app-password"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# AI Services
+OPENROUTER_API_KEY="your-openrouter-api-key"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Database Setup
+```bash
+# Generate Prisma client
+npx prisma generate
 
-## Deploy on Vercel
+# Run database migrations
+npx prisma db push
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# (Optional) Seed database
+npx prisma db seed
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 5. Start Development Server
+```bash
+npm run dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000) to see your app!
+
+## 🔧 Configuration
+
+### AI Model Selection
+You can easily switch between different AI models by modifying the `model` parameter in the API:
+
+```typescript
+// Available models:
+'mistralai/mistral-7b-instruct'    // Default - Fast & reliable
+'meta-llama/llama-2-7b-chat'      // Meta's open-source model
+'microsoft/phi-2'                  // Microsoft's lightweight model
+```
+
+### Customizing Message Suggestions
+Modify the prompt in `/api/suggest-message/route.ts` to generate different types of suggestions:
+
+```typescript
+const prompt = "Create a list of three [your-custom-prompt]...";
+```
+
+## 📚 API Endpoints
+
+### Core APIs
+- `POST /api/sign-up` - User registration
+- `POST /api/send-message` - Send anonymous message
+- `GET /api/get-messages` - Retrieve user messages
+- `POST /api/accept-messages` - Accept/reject messages
+- `DELETE /api/delete-message` - Remove messages
+
+### AI Integration
+- `GET /api/suggest-message` - AI-generated message suggestions
+- `POST /api/suggest-message` - Alternative suggestion endpoint
+
+### Utility APIs
+- `GET /api/check-username-unique` - Username validation
+- `POST /api/verify-code` - Email verification
+
+## 🎯 Usage Examples
+
+### Sending Anonymous Messages
+```typescript
+const response = await fetch('/api/send-message', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    content: "Your anonymous message here",
+    username: "target_username"
+  })
+});
+```
+
+### Getting AI Suggestions
+```typescript
+const suggestions = await fetch('/api/suggest-message');
+const messages = await suggestions.json();
+// Returns: "Question 1||Question 2||Question 3"
+```
+
+## 🌟 Key Features Explained
+
+### Anonymous Messaging System
+Users can send messages to any registered user without revealing their identity. The system ensures complete privacy while maintaining message integrity.
+
+### AI-Powered Suggestions
+The platform uses advanced AI models to generate engaging conversation starters, helping users overcome writer's block and create meaningful interactions.
+
+### Profile Management
+Each user gets a unique profile URL (`/u/[username]`) that they can share with friends to receive anonymous messages.
+
+## 🙏 Acknowledgments
+
+- **OpenRouter** for providing access to multiple AI models
+- **Next.js team** for the amazing framework
+- **Tailwind CSS** for the beautiful styling system
+- **Prisma** for the excellent database tooling
+
+<div align="center">
+  <p>Made with ❤️ and AI magic</p>
+  <p><strong>Mystery</strong> - Where secrets find their voice</p>
+</div>
